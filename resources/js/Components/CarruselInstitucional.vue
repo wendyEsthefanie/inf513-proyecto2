@@ -1,0 +1,5 @@
+<script setup>
+import {rutaWeb} from '../Composables/rutas';
+import {ref} from 'vue';const props=defineProps({actividades:Array});const actual=ref(0);function mover(d){actual.value=(actual.value+d+props.actividades.length)%props.actividades.length}
+</script>
+<template><section class="carrusel-institucional" role="region" aria-roledescription="carrusel" aria-label="Actividades institucionales"><article v-for="(a,i) in actividades" :key="a.titulo" v-show="i===actual" role="group" aria-roledescription="diapositiva" :aria-label="(i+1)+' de '+actividades.length"><img :src="rutaWeb(a.imagen)" :alt="a.alt" width="720" height="450" loading="lazy"><div><p class="eyebrow">VIDA INSTITUCIONAL</p><h3>{{ a.titulo }}</h3><p>{{ a.descripcion }}</p><a :href="rutaWeb(a.fuente)" target="_blank" rel="noopener noreferrer">Leer publicación de la UAGRM ↗</a></div></article><div class="carrusel-controles"><button aria-label="Actividad anterior" @click="mover(-1)">← Anterior</button><span aria-live="polite">{{ actual+1 }} de {{ actividades.length }}</span><button aria-label="Actividad siguiente" @click="mover(1)">Siguiente →</button></div></section></template>

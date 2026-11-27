@@ -1,0 +1,5 @@
+<script setup>
+import {rutaWeb} from '../Composables/rutas';
+import {Head,Link} from '@inertiajs/vue3';import Layout from '../Components/Layout.vue';defineProps({q:String,resultados:Array});
+</script>
+<template><Head title="Búsqueda global"/><Layout titulo="Búsqueda global"><div class="page-heading"><div><h1>Buscar en la academia</h1><p>Consulta nombres, descripciones, estados o identificadores desde el buscador del encabezado.</p></div></div><p v-if="q">Resultados para <strong>«{{ q }}»</strong>. Hasta cinco coincidencias por sección, según tus permisos.</p><div class="resultados"><section v-for="grupo in resultados" :key="grupo.entidad" class="records"><h2>{{ grupo.titulo }}</h2><Link v-for="f in grupo.filas" :key="f.id" :href="rutaWeb(f.url)" class="resultado"><strong>{{ f.titulo }} <span>↗</span></strong><small>#{{ f.id }} · {{ f.detalle }}</small></Link></section></div><p v-if="q&&!resultados.length" class="records empty">No se encontraron coincidencias en los registros a los que tienes acceso.</p></Layout></template>

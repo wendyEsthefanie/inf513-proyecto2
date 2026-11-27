@@ -1,0 +1,17 @@
+<?php
+return [
+ 'accepted'=>'Debes aceptar :attribute.','array'=>'El campo :attribute debe ser una lista.','boolean'=>'Selecciona una opción válida para :attribute.',
+ 'required'=>'El campo :attribute es obligatorio.','present'=>'Debes enviar el campo :attribute.','string'=>'El campo :attribute debe ser texto.',
+ 'email'=>'Ingresa un correo electrónico válido.','integer'=>'El campo :attribute debe ser un número entero.','numeric'=>'El campo :attribute debe ser numérico.',
+ 'in'=>'Selecciona una opción válida para :attribute.','exists'=>'El registro seleccionado en :attribute no existe.','unique'=>'El valor de :attribute ya está registrado.',
+ 'date'=>'Ingresa una fecha válida en :attribute.','date_format'=>'El campo :attribute debe tener el formato :format.',
+ 'after'=>'El campo :attribute debe ser posterior a :date.','after_or_equal'=>'El campo :attribute debe ser igual o posterior a :date.',
+ 'before'=>'El campo :attribute debe ser anterior a :date.','before_or_equal'=>'El campo :attribute debe ser igual o anterior a :date.',
+ 'regex'=>'El formato de :attribute no es válido.','decimal'=>'El campo :attribute debe tener :decimal decimales.','distinct'=>'No repitas valores en :attribute.',
+ 'url'=>'Ingresa una dirección válida en :attribute.','confirmed'=>'La confirmación de :attribute no coincide.','max_digits'=>'El campo :attribute debe tener como máximo :max dígitos.',
+ 'min'=>['numeric'=>':attribute debe ser al menos :min.','string'=>':attribute debe tener al menos :min caracteres.','array'=>':attribute debe contener al menos :min elementos.','file'=>':attribute debe pesar al menos :min kilobytes.'],
+ 'max'=>['numeric'=>':attribute no debe superar :max.','string'=>':attribute no debe superar :max caracteres.','array'=>':attribute no debe contener más de :max elementos.','file'=>':attribute no debe superar :max kilobytes.'],
+ 'between'=>['numeric'=>':attribute debe estar entre :min y :max.','string'=>':attribute debe tener entre :min y :max caracteres.','array'=>':attribute debe contener entre :min y :max elementos.','file'=>':attribute debe pesar entre :min y :max kilobytes.'],
+ 'size'=>['numeric'=>':attribute debe ser :size.','string'=>':attribute debe tener :size caracteres.','array'=>':attribute debe contener :size elementos.','file'=>':attribute debe pesar :size kilobytes.'],
+ 'attributes'=>['alias'=>'nombre','tipo'=>'tipo','metodo_usuario_id'=>'método registrado','correo_electronico'=>'correo electrónico','contrasena'=>'contraseña','nombre'=>'nombre','descripcion'=>'descripción','telefono'=>'teléfono','monto'=>'monto','metodo'=>'método','detalle'=>'detalle','total'=>'importe total','cuotas'=>'número de cuotas','primer_vencimiento'=>'primer vencimiento','concepto'=>'concepto','matricula_id'=>'matrícula','tramite_id'=>'trámite','estudiante_id'=>'estudiante','usuario_id'=>'usuario','instructor_id'=>'instructor','curso_id'=>'curso','modulo_id'=>'módulo','grupo_id'=>'grupo','prospecto_id'=>'prospecto','preinscripcion_id'=>'preinscripción','asignacion_id'=>'asignación','criterio_id'=>'criterio','campana_id'=>'campaña','convenio_id'=>'convenio','puntuacion_max'=>'puntuación máxima','dia_semana'=>'día de semana','hora_inicio'=>'hora de inicio','hora_fin'=>'hora de fin','tarifa_hora'=>'tarifa por hora','fecha'=>'fecha','desde'=>'fecha inicial','hasta'=>'fecha final','q'=>'búsqueda','buscar'=>'búsqueda','rol'=>'rol','activo'=>'estado activo','permisos'=>'permisos','elementos'=>'opciones del menú'],
+];

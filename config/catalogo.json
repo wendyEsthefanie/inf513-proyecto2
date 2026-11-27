@@ -1,0 +1,706 @@
+{
+  "USUARIOS": {
+    "caso": 1,
+    "tabla": "usuarios",
+    "titulo": "Usuarios",
+    "campos": {
+      "nombre": {
+        "tipo": "text",
+        "regla": "required|string|max:150",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "correo_electronico": {
+        "tipo": "email",
+        "regla": "required|email",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "contrasena": {
+        "tipo": "password",
+        "regla": "required|string|min:10|max:200",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "rol": {
+        "tipo": "select",
+        "regla": "required|string|in:director,instructor,secretaria",
+        "opciones": [
+          "director",
+          "instructor",
+          "secretaria"
+        ],
+        "referencia": null,
+        "opcional": false
+      },
+      "activo": {
+        "tipo": "checkbox",
+        "regla": "required|boolean",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "CAMPANAS": {
+    "caso": 2,
+    "tabla": "campanas",
+    "titulo": "Campañas",
+    "campos": {
+      "nombre": {
+        "tipo": "text",
+        "regla": "required|string|max:150",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "canal": {
+        "tipo": "select",
+        "regla": "required|string|in:correo,whatsapp,facebook,telefono,presencial,web,otro",
+        "opciones": [
+          "correo",
+          "whatsapp",
+          "facebook",
+          "telefono",
+          "presencial",
+          "web",
+          "otro"
+        ],
+        "referencia": null,
+        "opcional": false
+      },
+      "inicio": {
+        "tipo": "date",
+        "regla": "required|date_format:Y-m-d",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "fin": {
+        "tipo": "date",
+        "regla": "required|date_format:Y-m-d",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "CONVENIOS": {
+    "caso": 2,
+    "tabla": "convenios",
+    "titulo": "Convenios",
+    "campos": {
+      "nombre": {
+        "tipo": "text",
+        "regla": "required|string|max:150",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "institucion": {
+        "tipo": "text",
+        "regla": "required|string|max:200",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "inicio": {
+        "tipo": "date",
+        "regla": "required|date_format:Y-m-d",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "fin": {
+        "tipo": "date",
+        "regla": "required|date_format:Y-m-d",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "PROSPECTOS": {
+    "caso": 2,
+    "tabla": "prospectos",
+    "titulo": "Prospectos",
+    "campos": {
+      "nombre": {
+        "tipo": "text",
+        "regla": "required|string|max:150",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "correo_electronico": {
+        "tipo": "email",
+        "regla": "required|email",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "telefono": {
+        "tipo": "text",
+        "regla": "required|string|max:30",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "canal": {
+        "tipo": "select",
+        "regla": "required|string|in:correo,whatsapp,facebook,telefono,presencial,web,otro",
+        "opciones": [
+          "correo",
+          "whatsapp",
+          "facebook",
+          "telefono",
+          "presencial",
+          "web",
+          "otro"
+        ],
+        "referencia": null,
+        "opcional": false
+      },
+      "campana_id": {
+        "tipo": "select",
+        "regla": "nullable|integer|exists:campanas,id",
+        "opciones": [],
+        "referencia": "campanas",
+        "opcional": true
+      },
+      "convenio_id": {
+        "tipo": "select",
+        "regla": "nullable|integer|exists:convenios,id",
+        "opciones": [],
+        "referencia": "convenios",
+        "opcional": true
+      }
+    }
+  },
+  "SEGUIMIENTOS": {
+    "caso": 2,
+    "tabla": "seguimientos",
+    "titulo": "Seguimientos",
+    "campos": {
+      "prospecto_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:prospectos,id",
+        "opciones": [],
+        "referencia": "prospectos",
+        "opcional": false
+      },
+      "fecha": {
+        "tipo": "date",
+        "regla": "required|date_format:Y-m-d",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "descripcion": {
+        "tipo": "text",
+        "regla": "required|string|max:2000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "CURSOS": {
+    "caso": 3,
+    "tabla": "cursos",
+    "titulo": "Cursos",
+    "campos": {
+      "nombre": {
+        "tipo": "text",
+        "regla": "required|string|max:150",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "descripcion": {
+        "tipo": "text",
+        "regla": "required|string|max:2000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "costo": {
+        "tipo": "number",
+        "regla": "required|numeric|min:0|max:1000000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "activo": {
+        "tipo": "checkbox",
+        "regla": "required|boolean",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "MODULOS": {
+    "caso": 3,
+    "tabla": "modulos",
+    "titulo": "Módulos",
+    "campos": {
+      "curso_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:cursos,id",
+        "opciones": [],
+        "referencia": "cursos",
+        "opcional": false
+      },
+      "nombre": {
+        "tipo": "text",
+        "regla": "required|string|max:150",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "horas": {
+        "tipo": "number",
+        "regla": "required|integer|min:1|max:1000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "GRUPOS": {
+    "caso": 3,
+    "tabla": "grupos",
+    "titulo": "Grupos",
+    "campos": {
+      "modulo_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:modulos,id",
+        "opciones": [],
+        "referencia": "modulos",
+        "opcional": false
+      },
+      "nombre": {
+        "tipo": "text",
+        "regla": "required|string|max:150",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "inicio": {
+        "tipo": "date",
+        "regla": "required|date_format:Y-m-d",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "fin": {
+        "tipo": "date",
+        "regla": "required|date_format:Y-m-d",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "cupo": {
+        "tipo": "number",
+        "regla": "required|integer|min:1|max:1000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "PREINSCRIPCIONES": {
+    "caso": 3,
+    "tabla": "preinscripciones",
+    "titulo": "Preinscripciones",
+    "campos": {
+      "prospecto_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:prospectos,id",
+        "opciones": [],
+        "referencia": "prospectos",
+        "opcional": false
+      },
+      "grupo_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:grupos,id",
+        "opciones": [],
+        "referencia": "grupos",
+        "opcional": false
+      },
+      "estado": {
+        "tipo": "select",
+        "regla": "required|string|in:pendiente,confirmada,cancelada",
+        "opciones": [
+          "pendiente",
+          "confirmada",
+          "cancelada"
+        ],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "OPORTUNIDADES": {
+    "caso": 3,
+    "tabla": "oportunidades",
+    "titulo": "Embudo CRM",
+    "campos": {
+      "prospecto_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:prospectos,id",
+        "opciones": [],
+        "referencia": "prospectos",
+        "opcional": false
+      },
+      "curso_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:cursos,id",
+        "opciones": [],
+        "referencia": "cursos",
+        "opcional": false
+      },
+      "etapa": {
+        "tipo": "select",
+        "regla": "required|string|in:nuevo,contactado,interesado,preinscrito,inscrito,perdido",
+        "opciones": [
+          "nuevo",
+          "contactado",
+          "interesado",
+          "preinscrito",
+          "inscrito",
+          "perdido"
+        ],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "ESTUDIANTES": {
+    "caso": 3,
+    "tabla": "estudiantes",
+    "titulo": "Estudiantes",
+    "campos": {
+      "nombre": {
+        "tipo": "text",
+        "regla": "required|string|max:150",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "correo_electronico": {
+        "tipo": "email",
+        "regla": "required|email",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "telefono": {
+        "tipo": "text",
+        "regla": "required|string|max:30",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "prospecto_id": {
+        "tipo": "select",
+        "regla": "nullable|integer|exists:prospectos,id",
+        "opciones": [],
+        "referencia": "prospectos",
+        "opcional": true
+      }
+    }
+  },
+  "MATRICULAS": {
+    "caso": 3,
+    "tabla": "matriculas",
+    "titulo": "Matrículas",
+    "campos": {}
+  },
+  "TRAMITES": {
+    "caso": 4,
+    "tabla": "tramites",
+    "titulo": "Trámites",
+    "campos": {
+      "estudiante_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:estudiantes,id",
+        "opciones": [],
+        "referencia": "estudiantes",
+        "opcional": false
+      },
+      "tipo": {
+        "tipo": "select",
+        "regla": "required|string|in:certificado,titulacion,convalidacion,otro",
+        "opciones": [
+          "certificado",
+          "titulacion",
+          "convalidacion",
+          "otro"
+        ],
+        "referencia": null,
+        "opcional": false
+      },
+      "estado": {
+        "tipo": "select",
+        "regla": "required|string|in:solicitado,en_revision,observado,aprobado,entregado",
+        "opciones": [
+          "solicitado",
+          "en_revision",
+          "observado",
+          "aprobado",
+          "entregado"
+        ],
+        "referencia": null,
+        "opcional": false
+      },
+      "requisitos": {
+        "tipo": "text",
+        "regla": "required|string|max:4000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "observaciones": {
+        "tipo": "textarea",
+        "regla": "nullable|string|max:2000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": true
+      }
+    }
+  },
+  "PERSONAL": {
+    "caso": 5,
+    "tabla": "personal",
+    "titulo": "Expedientes",
+    "campos": {
+      "usuario_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:usuarios,id",
+        "opciones": [],
+        "referencia": "usuarios",
+        "opcional": false
+      },
+      "ci": {
+        "tipo": "text",
+        "regla": "required|string|max:30",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "especialidad": {
+        "tipo": "text",
+        "regla": "required|string|max:200",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "documentos": {
+        "tipo": "text",
+        "regla": "required|string|max:4000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "ASIGNACIONES": {
+    "caso": 5,
+    "tabla": "asignaciones",
+    "titulo": "Asignaciones",
+    "campos": {
+      "instructor_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:usuarios,id",
+        "opciones": [],
+        "referencia": "usuarios",
+        "opcional": false
+      },
+      "grupo_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:grupos,id",
+        "opciones": [],
+        "referencia": "grupos",
+        "opcional": false
+      },
+      "tarifa_hora": {
+        "tipo": "number",
+        "regla": "required|numeric|min:0.01|max:10000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "HORARIOS": {
+    "caso": 6,
+    "tabla": "horarios",
+    "titulo": "Horarios",
+    "campos": {
+      "asignacion_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:asignaciones,id",
+        "opciones": [],
+        "referencia": "asignaciones",
+        "opcional": false
+      },
+      "dia_semana": {
+        "tipo": "number",
+        "regla": "required|integer|min:1|max:7",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "hora_inicio": {
+        "tipo": "time",
+        "regla": "required|date_format:H:i",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "hora_fin": {
+        "tipo": "time",
+        "regla": "required|date_format:H:i",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "ASISTENCIAS": {
+    "caso": 6,
+    "tabla": "asistencias",
+    "titulo": "Asistencia docente",
+    "campos": {
+      "asignacion_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:asignaciones,id",
+        "opciones": [],
+        "referencia": "asignaciones",
+        "opcional": false
+      },
+      "fecha": {
+        "tipo": "date",
+        "regla": "required|date_format:Y-m-d",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "entrada": {
+        "tipo": "time",
+        "regla": "required|date_format:H:i",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "salida": {
+        "tipo": "time",
+        "regla": "required|date_format:H:i",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "observaciones": {
+        "tipo": "textarea",
+        "regla": "nullable|string|max:2000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": true
+      }
+    }
+  },
+  "LIQUIDACIONES": {
+    "caso": 6,
+    "tabla": "liquidaciones",
+    "titulo": "Honorarios",
+    "campos": {}
+  },
+  "CRITERIOS": {
+    "caso": 7,
+    "tabla": "criterios",
+    "titulo": "Criterios",
+    "campos": {
+      "nombre": {
+        "tipo": "text",
+        "regla": "required|string|max:150",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "peso": {
+        "tipo": "number",
+        "regla": "required|numeric|min:0.01|max:100",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "puntuacion_max": {
+        "tipo": "number",
+        "regla": "required|numeric|min:1|max:1000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "activo": {
+        "tipo": "checkbox",
+        "regla": "required|boolean",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      }
+    }
+  },
+  "EVALUACIONES": {
+    "caso": 7,
+    "tabla": "evaluaciones",
+    "titulo": "Evaluaciones",
+    "campos": {
+      "asignacion_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:asignaciones,id",
+        "opciones": [],
+        "referencia": "asignaciones",
+        "opcional": false
+      },
+      "criterio_id": {
+        "tipo": "select",
+        "regla": "required|integer|exists:criterios,id",
+        "opciones": [],
+        "referencia": "criterios",
+        "opcional": false
+      },
+      "fecha": {
+        "tipo": "date",
+        "regla": "required|date_format:Y-m-d",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "puntuacion": {
+        "tipo": "number",
+        "regla": "required|numeric|min:0|max:1000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": false
+      },
+      "observaciones": {
+        "tipo": "textarea",
+        "regla": "nullable|string|max:2000",
+        "opciones": [],
+        "referencia": null,
+        "opcional": true
+      }
+    }
+  },
+  "HISTORIAL": {
+    "caso": 8,
+    "tabla": "historial",
+    "titulo": "Historial",
+    "campos": {}
+  }
+}

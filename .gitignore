@@ -1,0 +1,12 @@
+/vendor/
+/node_modules/
+.env
+/public/build/
+/public/hot
+/storage/logs/*
+/storage/framework/**/*
+/bootstrap/cache/*.php
+.phpunit.result.cache
+
+.env.remoto
+.env.local

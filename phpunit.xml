@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<phpunit bootstrap="vendor/autoload.php" colors="true"><testsuites><testsuite name="ICAP"><directory>tests</directory></testsuite></testsuites><php><env name="ICAP_AUDITORIA_ACTIVA" value="false" force="true"/><env name="APP_ENV" value="testing" force="true"/><env name="SESSION_DRIVER" value="array" force="true"/><env name="CACHE_STORE" value="array" force="true"/></php></phpunit>

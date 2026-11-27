@@ -1,0 +1,7 @@
+<script setup>
+import {ref,onMounted,onUnmounted} from 'vue';import {useTema} from '../Composables/useTema';
+const {modo,tema,escala,contraste,restablecer}=useTema();const panel=ref(null);
+function cerrar(e){if(panel.value&&!panel.value.contains(e.target))panel.value.open=false}
+onMounted(()=>document.addEventListener('pointerdown',cerrar));onUnmounted(()=>document.removeEventListener('pointerdown',cerrar));
+</script>
+<template><details ref="panel" class="preferencias-visuales" @keydown.esc="panel.open=false"><summary>Apariencia <span aria-hidden="true">◐</span><span class="sr-only"> y accesibilidad</span></summary><section aria-label="Preferencias de apariencia y accesibilidad"><h2>Tu experiencia visual</h2><label>Tema<select v-model="tema" aria-label="Tema visual"><option value="ninos">Niños</option><option value="jovenes">Jóvenes</option><option value="adultos">Adultos</option></select></label><label>Iluminación<select v-model="modo" aria-label="Modo visual"><option value="auto">Automático según horario</option><option value="dia">Día</option><option value="noche">Noche</option></select></label><label>Tamaño de letra: {{ escala }} %<input type="range" min="100" max="150" step="10" v-model.number="escala" aria-label="Tamaño de letra"></label><label class="preferencia-contraste"><input type="checkbox" v-model="contraste"> Alto contraste</label><button type="button" @click="restablecer">Restablecer preferencias</button><p>Se conservan en este navegador. Los tres temas funcionan con día, noche y alto contraste.</p></section></details></template>

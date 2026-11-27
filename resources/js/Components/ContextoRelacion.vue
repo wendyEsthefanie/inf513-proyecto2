@@ -1,0 +1,6 @@
+<script setup>
+import {rutaWeb} from '../Composables/rutas';
+import {Link,usePage} from '@inertiajs/vue3';
+defineProps({contexto:Object,todos:String});const paginaActual=usePage();
+</script>
+<template><section v-if="contexto" class="contexto-relacion" aria-label="Información del registro seleccionado"><div><span class="eyebrow">VISTA RELACIONADA</span><strong>{{ contexto.titulo }}</strong><p>Se muestran únicamente los registros asociados a esta selección.</p></div><div class="contexto-enlaces"><Link v-if="contexto.retorno" :href="rutaWeb(contexto.retorno.url)">← {{ contexto.retorno.titulo }}</Link><Link v-if="contexto.filtros.estudiante_id" :href="rutaWeb('/gestion/MATRICULAS?estudiante_id='+contexto.filtros.estudiante_id)">Matrículas</Link><Link v-if="contexto.filtros.estudiante_id" :href="rutaWeb('/gestion/TRAMITES?estudiante_id='+contexto.filtros.estudiante_id)">Trámites</Link><Link v-if="contexto.filtros.estudiante_id" :href="rutaWeb('/pagos?estudiante_id='+contexto.filtros.estudiante_id)">Pagos</Link><Link v-if="contexto.filtros.estudiante_id&&paginaActual.props.menu?.some(m=>m.entidad==='PLANES')" :href="rutaWeb('/planes?estudiante_id='+contexto.filtros.estudiante_id)">Planes de pago</Link><Link :href="rutaWeb(todos)" class="contexto-todos">Ver todos</Link></div></section></template>
