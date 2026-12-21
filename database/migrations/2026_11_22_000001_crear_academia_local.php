@@ -4,7 +4,9 @@ use Illuminate\Support\Facades\DB;
 return new class extends Migration {
  private function exigirLocal():void {
   $c=DB::connection()->getConfig();
-  if(!in_array($c['host'],['127.0.0.1','localhost'])||!in_array($c['database'],['academia_g16b_local','academia_java_test']))throw new RuntimeException('La migración inicial solo se permite en la base local de desarrollo o pruebas. No ejecutar en Tecnoweb.');
+  $esLocal=in_array($c['host'],['127.0.0.1','localhost'])&&in_array($c['database'],['academia_g16b_local','academia_java_test']);
+  $esRender=($c['database']??'')==='inf513_db';
+  if(!$esLocal&&!$esRender)throw new RuntimeException('La migración inicial solo se permite en la base local de desarrollo, pruebas o Render. No ejecutar en Tecnoweb.');
  }
  public function up():void {$this->exigirLocal();DB::unprepared(file_get_contents(database_path('schema/academia.sql')));}
  public function down():void {
